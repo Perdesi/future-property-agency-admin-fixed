@@ -47,7 +47,7 @@ export default function PropertyDetail() {
   return (
     <div className="container detail">
       <div><PropertyGallery p={p} />
-        <div className="card pad"><div className="row between"><div><h1>{p.title}</h1><div className="muted"><MapPin size={14} /> {p.address}</div></div><div className="price big">{formatPrice(p.price, p.priceUnit)}</div></div>
+        <div className="card pad"><div className="row between"><div><h1>{p.title}</h1><div className="muted"><MapPin size={14} /> {p.address}</div></div><div className="price big">{formatPrice(p.price, p.priceUnit)}{p.transactionType === 'Rent' && p.securityAmount ? <div className="muted small">Security: {p.securityAmount}</div> : null}</div></div>
           {hidden && <p className="notice">Hidden from visitors (status is Unavailable). Only you can see this page. Change the status to Available to show it on the website.</p>}
           {p.isDemo && <p className="notice">SAMPLE / DEMO listing — not a real available property.</p>}
           <div className="row"><FavoriteButton id={p.id} /><button className="btn ghost" onClick={share}><Share2 size={16} />Share</button><button className="btn ghost" onClick={() => window.print()}><Printer size={16} />Print</button></div>

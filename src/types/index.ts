@@ -8,7 +8,7 @@ export type Feature = 'Corner'|'Main Road'|'Main Boulevard'|'Park Facing'|'Parki
 export interface Property {
   id: string; title: string; slug: string;
   transactionType: TransactionType; category: Category; propertyType: PropertyType;
-  price: number; priceUnit: string; status: PropertyStatus; featured: boolean;
+  price: number; priceUnit: string; securityAmount?: string; status: PropertyStatus; featured: boolean;
   city: string; area: string; locality: string; address: string; landmark: string;
   latitude: number | null; longitude: number | null; mapUrl: string;
   size: number; sizeUnit: SizeUnit; bedrooms: number; bathrooms: number; floors: number;
